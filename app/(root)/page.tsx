@@ -1,6 +1,10 @@
+import { auth } from "@/auth";
 import Image from "next/image";
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth();
+
+  console.log(session);
   return (
     <>
       <h1 className="h1-bold">Welcome</h1>
