@@ -20,6 +20,11 @@ export const sidebarLinks = [
     label: "Admin",
   },
   {
+    imgURL: "/icons/currency-dollar-circle.svg",
+    route: "/orders",
+    label: "Orders",
+  },
+  {
     imgURL: "/icons/tag.svg",
     route: "/vouchers",
     label: "Vouchers",
