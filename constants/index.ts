@@ -6,7 +6,7 @@ export const sidebarLinks = [
   },
   {
     imgURL: "/icons/users.svg",
-    route: "/community",
+    route: "/users",
     label: "Users",
   },
   {
