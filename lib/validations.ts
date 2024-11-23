@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+const objectIdRegex = /^[a-f\d]{24}$/i;
+
 export const SignInSchema = z.object({
   email: z
     .string()
@@ -83,4 +85,40 @@ export const AccountSchema = z.object({
   providerAccountId: z
     .string()
     .min(1, { message: "Provider Account ID is required." }),
+});
+
+export const categorySchema = z.object({
+  name: z.string().min(1, "Name is required"), // Ensures the name is a non-empty string
+  isSizeBased: z.boolean(), // Ensures the value is a boolean
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Invalid slug format"), // Validates slug format
+});
+
+const sizeDetailsSchema = z.object({
+  size: z.string().min(1, "Size is required"), // Ensure non-empty size
+  price: z.number().min(0, "Price must be a non-negative number"), // Ensure price is non-negative
+  discountedPrice: z
+    .number()
+    .min(0, "Discounted price must be a non-negative number")
+    .optional(), // Optional, non-negative
+  quantity: z.number().int().min(0, "Quantity must be a non-negative integer"), // Ensure non-negative integer
+});
+
+const variantSchema = z.object({
+  color: z.string().min(1, "Color is required"), // Ensure non-empty color
+  sizes: z.array(sizeDetailsSchema).min(1, "At least one size is required"), // Ensure array of sizes with at least one entry
+});
+
+export const productSchema = z.object({
+  name: z.string().min(1, "Product name is required"), // Ensure non-empty name
+  description: z.string().optional(), // Optional description
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Invalid slug format"), // Slug validation
+  productType: z
+    .string()
+    .regex(objectIdRegex, "Invalid ObjectId format for productType"),
+  images: z
+    .array(z.string().url())
+    .min(1, "At least one image URL is required"), // Array of valid URLs with at least one entry
+  variants: z.array(variantSchema).min(1, "At least one variant is required"), // Array of variants with at least one entry
+  createdAt: z.date(), // Ensure valid Date object
+  updatedAt: z.date(), // Ensure valid Date object
 });
