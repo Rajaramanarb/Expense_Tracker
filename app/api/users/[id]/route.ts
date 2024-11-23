@@ -4,7 +4,6 @@ import { NotFoundError } from "@/lib/http-errors";
 import dbConnect from "@/lib/mongoose";
 import { UserSchema } from "@/lib/validations";
 import { APIErrorResponse } from "@/types/global";
-import { request } from "http";
 import { NextResponse } from "next/server";
 
 /**
