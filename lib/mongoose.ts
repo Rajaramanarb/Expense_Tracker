@@ -1,4 +1,5 @@
 import mongoose, { Mongoose, MongooseBulkSaveOptions } from "mongoose";
+import logger from "./logger";
 
 const MongoDBURI = process.env.MONGODB_URI || "";
 
@@ -23,6 +24,7 @@ if (!cached) {
 
 const dbConnect = async (): Promise<Mongoose> => {
   if (cached.conn) {
+    logger.info("using existing mongo Connection");
     return cached.conn;
   }
   if (!cached.promise) {
@@ -31,11 +33,11 @@ const dbConnect = async (): Promise<Mongoose> => {
         dbName: "closetnotion",
       })
       .then((result) => {
-        console.log("Connected to MongoDB");
+        logger.info("Connected to MongoDB");
         return result;
       })
       .catch((error) => {
-        console.error("Failed to connect to MongoDB", error);
+        logger.info("Failed to connect to MongoDB", error);
         throw error;
       });
   }
