@@ -24,7 +24,6 @@ import User from "@/database/user.model";
 export async function POST(request: Request) {
   await dbConnect();
   const { email } = await request.json();
-  console.log(email);
   try {
     const validatedData = UserSchema.partial().safeParse({ email });
     if (!validatedData.success) {
