@@ -10,7 +10,12 @@ export const sidebarLinks = [
     label: "Users",
   },
   {
-    imgURL: "/icons/star.svg",
+    imgURL: "/window.svg",
+    route: "/product-type",
+    label: "Product Type",
+  },
+  {
+    imgURL: "/icons/producticon.svg",
     route: "/products",
     label: "Products",
   },

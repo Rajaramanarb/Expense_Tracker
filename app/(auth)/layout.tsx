@@ -9,7 +9,7 @@ const AuthLayout = ({ children }: { children: ReactNode }) => {
         <div className="flex items-center justify-between gap-2">
           <div className="space-y-2.5">
             <h1 className="h2-bold text-dark100_light900">
-              Closet Notion Admin{" "}
+              Closet Notion Admin
             </h1>
             <p className="paragraph-regular text-dark500_light400">
               To get your products visualized

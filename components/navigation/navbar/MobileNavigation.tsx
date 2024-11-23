@@ -45,11 +45,11 @@ const MobileNavigation = () => {
 
           <div className="no-scrollbar flex h-[calc(100vh-80px)] flex-col justify-between overflow-y-auto">
             <SheetClose asChild>
-              <section className="flex h-full flex-col gap-6 pt-16">
+              <section className="flex h-full flex-col gap-6 pt-4">
                 <NavLinks isMobileNav={true} />
               </section>
             </SheetClose>
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 pt-2">
               <SheetClose asChild>
                 <Link href={ROUTES.SIGN_IN}>
                   <Button className="small-medium btn-secondary min-h-[41px] w-full rounded-lg px-4 py-3 shadow-none">
