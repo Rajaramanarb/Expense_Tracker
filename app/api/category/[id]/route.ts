@@ -1,12 +1,23 @@
-import Account from "@/database/account.model";
 import Category from "@/database/category.model";
 import handleError from "@/lib/handlers/error";
 import { NotFoundError, ValidationError } from "@/lib/http-errors";
 import dbConnect from "@/lib/mongoose";
-import { AccountSchema, categorySchema } from "@/lib/validations";
+import { categorySchema } from "@/lib/validations";
 import { APIErrorResponse } from "@/types/global";
 import { NextResponse } from "next/server";
 
+/**
+ * Handles GET requests to retrieve a single category by its ID.
+ *
+ * @param _ - The original request object.
+ * @param params - An object containing the request parameters.
+ * @param params.params - A promise that resolves to an object with the `id` parameter.
+ *
+ * @returns - A `NextResponse` object with the category data or an error response.
+ *
+ * @throws - Throws a `NotFoundError` if the category is not found.
+ * @throws - Throws an error if there is a database connection issue or a validation error.
+ */
 export async function GET(
   _: Request,
   { params }: { params: Promise<{ id: string }> }
@@ -32,6 +43,22 @@ export async function GET(
   }
 }
 
+/**
+ * Handles DELETE requests to remove a single category by its ID.
+ *
+ * @param _ - The original request object.
+ * @param params - An object containing the request parameters.
+ * @param params.params - A promise that resolves to an object with the `id` parameter.
+ *
+ * @returns - A `NextResponse` object with the deleted category data or an error response.
+ * If the category is successfully deleted, the response will have a status code of 204 (No Content)
+ * and the response body will be an object with a `success` property set to `true` and the deleted category data.
+ * If an error occurs, the response will have a status code of 404 (Not Found) or 500 (Internal Server Error)
+ * and the response body will be an object with a `success` property set to `false` and an `error` property containing the error details.
+ *
+ * @throws - Throws a `NotFoundError` if the category is not found.
+ * @throws - Throws an error if there is a database connection issue.
+ */
 export async function DELETE(
   _: Request,
   { params }: { params: Promise<{ id: string }> }
@@ -56,6 +83,23 @@ export async function DELETE(
   }
 }
 
+/**
+ * Handles PUT requests to update a single category by its ID.
+ *
+ * @param request - The original request object containing the updated category data.
+ * @param params - An object containing the request parameters.
+ * @param params.params - A promise that resolves to an object with the `id` parameter.
+ *
+ * @returns - A `NextResponse` object with the updated category data or an error response.
+ * If the category is successfully updated, the response will have a status code of 200 (OK)
+ * and the response body will be an object with a `success` property set to `true` and the updated category data.
+ * If an error occurs, the response will have a status code of 404 (Not Found) or 500 (Internal Server Error)
+ * and the response body will be an object with a `success` property set to `false` and an `error` property containing the error details.
+ *
+ * @throws - Throws a `NotFoundError` if the category is not found.
+ * @throws - Throws a `ValidationError` if the request body does not match the category schema.
+ * @throws - Throws an error if there is a database connection issue.
+ */
 export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }

@@ -10,19 +10,9 @@ export const sidebarLinks = [
     label: "Users",
   },
   {
-    imgURL: "/window.svg",
-    route: "/product-type",
-    label: "Product Type",
-  },
-  {
     imgURL: "/icons/producticon.svg",
     route: "/products",
     label: "Products",
-  },
-  {
-    imgURL: "/icons/users.svg",
-    route: "/admin",
-    label: "Admin",
   },
   {
     imgURL: "/icons/currency-dollar-circle.svg",
@@ -35,8 +25,8 @@ export const sidebarLinks = [
     label: "Vouchers",
   },
   {
-    imgURL: "/icons/user.svg",
-    route: "/profile",
-    label: "Profile",
+    imgURL: "/icons/vendor.svg",
+    route: "/vendors",
+    label: "Vendors",
   },
 ];

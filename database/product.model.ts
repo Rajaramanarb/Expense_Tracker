@@ -9,6 +9,7 @@ interface SizeDetails {
 
 interface Variant {
   color: string; // Color of the product (e.g., Red, Blue)
+  colorCode: string;
   sizes: SizeDetails[]; // Array of size-specific details for this color
 }
 

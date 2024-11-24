@@ -105,6 +105,7 @@ const sizeDetailsSchema = z.object({
 
 const variantSchema = z.object({
   color: z.string().min(1, "Color is required"), // Ensure non-empty color
+  colorCode: z.string().min(1, "Color code is required"), // Ensure color code is provided
   sizes: z.array(sizeDetailsSchema).min(1, "At least one size is required"), // Ensure array of sizes with at least one entry
 });
 
@@ -119,6 +120,4 @@ export const productSchema = z.object({
     .array(z.string().url())
     .min(1, "At least one image URL is required"), // Array of valid URLs with at least one entry
   variants: z.array(variantSchema).min(1, "At least one variant is required"), // Array of variants with at least one entry
-  createdAt: z.date(), // Ensure valid Date object
-  updatedAt: z.date(), // Ensure valid Date object
 });
