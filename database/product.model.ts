@@ -34,7 +34,7 @@ const ProductSchema = new Schema(
       ref: "Category",
       required: true,
     }, // Reference to ProductType
-    images: [{ type: String }], // URLs of product images
+    images: [{ imageUrl: { type: String }, color: { type: String } }], // URLs of product images
 
     // Variants by color
     variants: [

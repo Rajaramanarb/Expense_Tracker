@@ -7,9 +7,10 @@ import { APIErrorResponse } from "@/types/global";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
-  await dbConnect();
   const { providerAccountId } = await request.json();
   try {
+    await dbConnect();
+
     const validatedData = AccountSchema.partial().safeParse({
       providerAccountId,
     });
