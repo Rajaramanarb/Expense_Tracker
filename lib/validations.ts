@@ -87,6 +87,31 @@ export const AccountSchema = z.object({
     .min(1, { message: "Provider Account ID is required." }),
 });
 
+export const AdminAccountSchema = z.object({
+  userId: z.string().min(1, { message: "User ID is required." }),
+  name: z.string().min(1, { message: "Name is required." }).optional(),
+  image: z.string().url({ message: "Please provide a valid URL." }).optional(),
+  password: z
+    .string()
+    .min(6, { message: "Password must be at least 6 characters long." })
+    .max(100, { message: "Password cannot exceed 100 characters." })
+    .regex(/[A-Z]/, {
+      message: "Password must contain at least one uppercase letter.",
+    })
+    .regex(/[a-z]/, {
+      message: "Password must contain at least one lowercase letter.",
+    })
+    .regex(/[0-9]/, { message: "Password must contain at least one number." })
+    .regex(/[^a-zA-Z0-9]/, {
+      message: "Password must contain at least one special character.",
+    })
+    .optional(),
+  provider: z.string().min(1, { message: "Provider is required." }),
+  providerAccountId: z
+    .string()
+    .min(1, { message: "Provider Account ID is required." }),
+});
+
 export const categorySchema = z.object({
   name: z.string().min(1, "Name is required"), // Ensures the name is a non-empty string
   isSizeBased: z.boolean(), // Ensures the value is a boolean
@@ -120,4 +145,25 @@ export const productSchema = z.object({
     .array(z.string().url())
     .min(1, "At least one image URL is required"), // Array of valid URLs with at least one entry
   variants: z.array(variantSchema).min(1, "At least one variant is required"), // Array of variants with at least one entry
+});
+
+export const AdminSignInWithOAuthSchema = z.object({
+  provider: z.enum(["google", "github"]),
+  providerAccountId: z
+    .string()
+    .min(1, { message: "Provider Account ID is required." }),
+  user: z.object({
+    name: z.string().min(1, { message: "Name is required." }).optional(),
+    username: z
+      .string()
+      .min(3, { message: "Username is required." })
+      .optional(),
+    email: z
+      .string()
+      .email({ message: "Please provide a valid email address." }),
+    image: z
+      .string()
+      .url({ message: "Please provide a valid URL." })
+      .optional(),
+  }),
 });

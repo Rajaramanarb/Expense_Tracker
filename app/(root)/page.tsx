@@ -1,11 +1,8 @@
 import { auth } from "@/auth";
-import { Button } from "@/components/ui/button";
-import Image from "next/image";
-import Link from "next/link";
 
 export default async function Home() {
   const session = await auth();
-
+  console.log("Session: ", session);
   return (
     <>
       <section className="w-full fles flex-col-reverse sm:flex-row justify-between gap-4">

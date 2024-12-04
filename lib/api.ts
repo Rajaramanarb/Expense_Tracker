@@ -2,6 +2,7 @@ import { create } from "domain";
 import { fetchHandler } from "./handlers/fetch";
 import { IUser } from "@/database/user.model";
 import { IAccount } from "@/database/account.model";
+import ROUTES from "@/constants/routes";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000/api/";
@@ -48,5 +49,37 @@ export const api = {
       }),
     delete: (id: string) =>
       fetchHandler(`${API_BASE_URL}accounts/${id}`, { method: "DELETE" }),
+  },
+  adminAccounts: {
+    getAll: () => fetchHandler(`${API_BASE_URL}adminaccounts`),
+    getById: (id: string) => fetchHandler(`${API_BASE_URL}adminaccounts/${id}`),
+    getByProvider: (providerAccountId: string) =>
+      fetchHandler(`${API_BASE_URL}adminaccounts/provider`, {
+        method: "POST",
+        body: JSON.stringify({ providerAccountId }),
+      }),
+    create: (accountData: Partial<IAccount>) =>
+      fetchHandler(`${API_BASE_URL}adminaccounts`, {
+        method: "POST",
+        body: JSON.stringify(accountData),
+      }),
+    update: (id: string, accountData: Partial<IAccount>) =>
+      fetchHandler(`${API_BASE_URL}adminaccounts/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(accountData),
+      }),
+    delete: (id: string) =>
+      fetchHandler(`${API_BASE_URL}adminaccounts/${id}`, { method: "DELETE" }),
+  },
+  auth: {
+    adminOAuthSignIn: ({
+      user,
+      provider,
+      providerAccountId,
+    }: AdminSignInWithOAuthParams) =>
+      fetchHandler(`${API_BASE_URL}auth/${ROUTES.ADMIN_SIGN_IN_WITH_OAUTH}`, {
+        method: "POST",
+        body: JSON.stringify({ user, provider, providerAccountId }),
+      }),
   },
 };

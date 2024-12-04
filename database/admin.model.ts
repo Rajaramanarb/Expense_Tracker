@@ -1,34 +1,24 @@
-import { model, models, Schema, Types } from "mongoose";
+import { model, models, Schema } from "mongoose";
 
 export interface IAdmin {
-  username: string;
+  name?: string;
+  username?: string;
   email: string;
-  password: string;
-  image: string;
-  provider: string;
-  providerAccountId: string;
-  role?: Types.ObjectId;
-  lastLogin?: Date;
+  password?: string;
+  image?: string;
 }
 
-const AdminSchema = new Schema(
+const AdminSchema = new Schema<IAdmin>(
   {
-    username: { type: String, required: true, unique: true },
+    username: { type: String },
+    name: { type: String },
     email: { type: String, required: true, unique: true },
     password: { type: String },
-    provider: { type: String, required: true },
-    providerAccountId: { type: String, required: true },
-    image: { type: String, required: true },
-    role: {
-      type: Schema.Types.ObjectId,
-      ref: "Role",
-      required: true,
-    },
-    lastLogin: { type: Date },
+    image: { type: String },
   },
   { timestamps: true }
 );
 
-const Admin = models?.admin || model<IAdmin>("Admin", AdminSchema);
+const Admin = models?.Admin || model<IAdmin>("Admin", AdminSchema);
 
 export default Admin;

@@ -5,6 +5,7 @@ const ROUTES = {
   ADD_PRODUCT: "/product/add-product",
   PRODUCT: (id: String) => `/product/${id}`,
   PRODUCT_TYPE: (id: String) => `/productType/${id}`,
+  ADMIN_SIGN_IN_WITH_OAUTH: "admin-signin-with-oauth",
 };
 
 export default ROUTES;
