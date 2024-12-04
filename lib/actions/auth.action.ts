@@ -73,7 +73,6 @@ export async function signInWithCredentials(
     return handleError(validationResult) as ErrorResponse;
   }
   const { email, password } = validationResult?.params!;
-  console.log(email, password);
   try {
     const existingAdmin = await Admin.findOne({ email });
     if (!existingAdmin) {

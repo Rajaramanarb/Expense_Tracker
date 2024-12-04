@@ -2,7 +2,6 @@ import { auth } from "@/auth";
 
 export default async function Home() {
   const session = await auth();
-  console.log("Session: ", session);
   return (
     <>
       <section className="w-full fles flex-col-reverse sm:flex-row justify-between gap-4">
