@@ -82,4 +82,25 @@ export const api = {
         body: JSON.stringify({ user, provider, providerAccountId }),
       }),
   },
+  admins: {
+    getAll: () => fetchHandler(`${API_BASE_URL}admins`),
+    getById: (id: string) => fetchHandler(`${API_BASE_URL}admins/${id}`),
+    getByEmail: (email: string) =>
+      fetchHandler(`${API_BASE_URL}admins/email`, {
+        method: "POST",
+        body: JSON.stringify(email),
+      }),
+    create: (userData: Partial<IUser>) =>
+      fetchHandler(`${API_BASE_URL}admins`, {
+        method: "POST",
+        body: JSON.stringify(userData),
+      }),
+    update: (id: string, userData: Partial<IUser>) =>
+      fetchHandler(`${API_BASE_URL}admins/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(userData),
+      }),
+    delete: (id: string) =>
+      fetchHandler(`${API_BASE_URL}admins/${id}`, { method: "DELETE" }),
+  },
 };

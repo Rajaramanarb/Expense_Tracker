@@ -8,6 +8,9 @@ export interface IAdmin {
   image?: string;
 }
 
+export interface IAdminDoc extends IAdmin, Document {
+  id: string;
+}
 const AdminSchema = new Schema<IAdmin>(
   {
     username: { type: String },
