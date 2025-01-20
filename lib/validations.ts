@@ -115,7 +115,7 @@ export const AdminAccountSchema = z.object({
 export const categorySchema = z.object({
   name: z.string().min(1, "Name is required"), // Ensures the name is a non-empty string
   isSizeBased: z.boolean(), // Ensures the value is a boolean
-  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Invalid slug format"), // Validates slug format
+  isActive: z.boolean(), // Ensures the value is
 });
 
 const sizeDetailsSchema = z.object({
@@ -166,4 +166,12 @@ export const AdminSignInWithOAuthSchema = z.object({
       .url({ message: "Please provide a valid URL." })
       .optional(),
   }),
+});
+
+export const PaginatedSearchParamsSchema = z.object({
+  page: z.number().int().positive().default(1),
+  pageSize: z.number().int().positive().default(10),
+  query: z.string().optional(),
+  filter: z.string().optional(),
+  sort: z.string().optional(),
 });

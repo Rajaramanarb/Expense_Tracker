@@ -20,6 +20,7 @@ export interface IProduct {
   productType: Types.ObjectId; // Reference to the ProductType schema
   images: string[]; // URLs for product images
   variants: Variant[]; // Array of color variants with size-specific details
+  isActive: boolean; //Should this product be active
   createdAt: Date; // Timestamp for when the product was created
   updatedAt: Date; // Timestamp for when the product was last updated
 }
@@ -35,7 +36,7 @@ const ProductSchema = new Schema(
       required: true,
     }, // Reference to ProductType
     images: [{ imageUrl: { type: String }, color: { type: String } }], // URLs of product images
-
+    isActive: { type: Boolean, default: true },
     // Variants by color
     variants: [
       {

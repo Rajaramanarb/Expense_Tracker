@@ -68,6 +68,38 @@ const AuthForm = <T extends FieldValues>({
 
   const buttonText = formType === "SIGN_IN" ? "Sign In" : "Sign Up";
 
+  const enableSignUp = () => {
+    if (process.env.NEXT_PUBLIC_ENABLE_SIGNUP === "true") {
+      return <></>;
+    }
+    if (formType === "SIGN_IN") {
+      console.log("inside sign in");
+      return (
+        <p>
+          Don't have an account?{" "}
+          <Link
+            href={ROUTES.SIGN_UP}
+            className="paragraph-semibold primary-text-gradient"
+          >
+            Sign up
+          </Link>
+        </p>
+      );
+    }
+
+    return (
+      <p>
+        Already have an account?{" "}
+        <Link
+          href={ROUTES.SIGN_IN}
+          className="paragraph-semibold primary-text-gradient"
+        >
+          Sign in
+        </Link>
+      </p>
+    );
+  };
+
   return (
     <Form {...form}>
       <form
@@ -111,27 +143,7 @@ const AuthForm = <T extends FieldValues>({
             : buttonText}
         </Button>
 
-        {formType === "SIGN_IN" ? (
-          <p>
-            Don't have an account?{" "}
-            <Link
-              href={ROUTES.SIGN_UP}
-              className="paragraph-semibold primary-text-gradient"
-            >
-              Sign up
-            </Link>
-          </p>
-        ) : (
-          <p>
-            Already have an account?{" "}
-            <Link
-              href={ROUTES.SIGN_IN}
-              className="paragraph-semibold primary-text-gradient"
-            >
-              Sign in
-            </Link>
-          </p>
-        )}
+        {enableSignUp()}
       </form>
     </Form>
   );

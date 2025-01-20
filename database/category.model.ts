@@ -1,10 +1,13 @@
-import { model, models, Schema } from "mongoose";
+import { Model, model, models, Schema, Types } from "mongoose";
 import { IRole } from "./role.model";
 
 export interface ICategory {
   name: string;
   isSizeBased: boolean;
   slug: string;
+  isActive: boolean;
+  createdBy: Types.ObjectId;
+  updatedBy?: Types.ObjectId;
 }
 
 const CategorySchema = new Schema<ICategory>(
@@ -24,6 +27,19 @@ const CategorySchema = new Schema<ICategory>(
       required: true,
       unique: true,
     },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+    createdBy: {
+      type: Schema.Types.ObjectId,
+      ref: "Admin",
+      required: true,
+    },
+    updatedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "Admin",
+    },
   },
   {
     timestamps: true, // Automatically adds createdAt and updatedAt fields
@@ -31,6 +47,6 @@ const CategorySchema = new Schema<ICategory>(
 );
 
 const Category =
-  models?.category || model<ICategory>("Category", CategorySchema);
+  models?.Category || model<ICategory>("Category", CategorySchema);
 
 export default Category;
