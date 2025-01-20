@@ -116,6 +116,7 @@ export const categorySchema = z.object({
   name: z.string().min(1, "Name is required"), // Ensures the name is a non-empty string
   isSizeBased: z.boolean(), // Ensures the value is a boolean
   isActive: z.boolean(), // Ensures the value is
+  slug: z.string().min(1, "Slug is required"), // Ensures the slug is a non-empty string
 });
 
 const sizeDetailsSchema = z.object({
