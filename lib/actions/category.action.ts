@@ -9,7 +9,7 @@ import action from "../handlers/action";
 import { categorySchema, PaginatedSearchParamsSchema } from "../validations";
 import handleError from "../handlers/error";
 import mongoose, { FilterQuery } from "mongoose";
-import Category from "@/database/category.model";
+import Category, { ICategory } from "@/database/category.model";
 import slugify from "slugify";
 import Admin from "@/database/admin.model";
 
@@ -86,7 +86,7 @@ export async function createCategory(
 
 export async function getCategories(
   params: PaginatedSearchParams
-): Promise<ActionResponse<{ categories: Category[]; isNext: boolean }>> {
+): Promise<ActionResponse<{ categories: ICategory[]; isNext: boolean }>> {
   const validationResult = await action({
     params,
     schema: PaginatedSearchParamsSchema,
