@@ -29,6 +29,7 @@ const CategoryForm = () => {
       name: "",
       isSizeBased: true,
       isActive: true,
+      slug: "",
     },
   });
 
