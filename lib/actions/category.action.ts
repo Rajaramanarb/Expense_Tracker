@@ -21,70 +21,81 @@ interface CreateProductTypeParams {
   name: string;
   isSizeBased: boolean;
   isActive: boolean;
+  slug: string;
 }
 
 export async function createCategory(
   params: CreateProductTypeParams
 ): Promise<ActionResponse> {
-  const validationResult = await action({
-    params,
-    schema: categorySchema,
-    authorize: true,
-  });
-
-  if (validationResult instanceof Error) {
-    return handleError(validationResult) as ErrorResponse;
-  }
-
-  const { name, isSizeBased, isActive } = validationResult?.params!;
-
-  const session = await mongoose.startSession();
-  session.startTransaction();
-
-  const slugifiedCategoryName = slugify(params.name, {
-    lower: true,
-    strict: true,
-    trim: true,
-  });
-
-  const categoryAlreadyExists = await Category.findOne({
-    slug: slugifiedCategoryName,
-  }).session(session);
-
-  const userId = validationResult?.session?.user?.id;
-
   try {
-    if (categoryAlreadyExists) {
-      throw new Error('Category slug already exists'); // Throw an error if the slug already exists in the database. Otherwise, create the category.  // TODO: Update the existing category if the slug already exists.  // You can use the Category.findByIdAndUpdate() method to update the category.  // Be sure to set the 'new' option to true to return the updated document instead of the original document.  // Also, consider using a unique index on the slug field to ensure that the slug is unique across all categories.  // You can use the Mongoose schema options like unique: true to achieve this.  // Example: categorySchema.index({ slug: 1 }, { unique: true });  // Make sure to update the existing category instead of creating a new one if the slug already exists.  // Also, consider using a unique index on the slug field to ensure that the slug is unique across all categories.  // You can use the Mongoose schema
-    }
-    const [category] = await Category.create(
-      [
-        {
-          name,
-          isSizeBased,
-          isActive,
-          slug: slugifiedCategoryName,
-          createdBy: userId,
-        },
-      ],
-      { session }
-    );
+    const validationResult = await action({
+      params,
+      schema: categorySchema,
+      authorize: true,
+    });
 
-    if (!category) {
-      throw new Error('Failed to create category');
+    if (validationResult instanceof Error) {
+      return handleError(validationResult) as ErrorResponse;
     }
 
-    await session.commitTransaction();
-    return {
-      success: true,
-      data: JSON.parse(JSON.stringify(category)),
-      status: 201,
-    };
+    if (!validationResult || !validationResult.params) {
+      throw new Error('Invalid category data');
+    }
+
+    const { name, isSizeBased, isActive } = validationResult.params;
+    const userId = validationResult.session?.user?.id;
+
+    await dbConnect();
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
+    try {
+      const slugifiedCategoryName = slugify(name, {
+        lower: true,
+        strict: true,
+        trim: true,
+      });
+
+      const categoryAlreadyExists = await Category.findOne({
+        slug: slugifiedCategoryName,
+      }).session(session);
+
+      if (categoryAlreadyExists) {
+        throw new Error('Category with this name already exists');
+      }
+
+      const [category] = await Category.create(
+        [
+          {
+            name,
+            isSizeBased,
+            isActive,
+            slug: slugifiedCategoryName,
+            createdBy: userId,
+          },
+        ],
+        { session }
+      );
+
+      if (!category) {
+        throw new Error('Failed to create category');
+      }
+
+      await session.commitTransaction();
+
+      return {
+        success: true,
+        data: JSON.parse(JSON.stringify(category)),
+        status: 201,
+      };
+    } catch (error) {
+      await session.abortTransaction();
+      throw error;
+    } finally {
+      session.endSession();
+    }
   } catch (error) {
-    await session.abortTransaction();
     return handleError(error) as ErrorResponse;
-  } finally {
-    session.endSession();
   }
 }
 
