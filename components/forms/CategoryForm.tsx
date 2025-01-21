@@ -1,8 +1,16 @@
-"use client";
-import { categorySchema } from "@/lib/validations";
-import { zodResolver } from "@hookform/resolvers/zod";
-import React from "react";
-import { useForm } from "react-hook-form";
+'use client';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+import ROUTES from '@/constants/routes';
+import { toast } from '@/hooks/use-toast';
+import { createCategory, updateCategory } from '@/lib/actions/category.action';
+import { categorySchema } from '@/lib/validations';
+
+import { Button } from '../ui/button';
 import {
   Form,
   FormControl,
@@ -11,17 +19,22 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "../ui/form";
-import { Input } from "../ui/input";
-import { Switch } from "../ui/switch";
-import { Button } from "../ui/button";
-import { createCategory } from "@/lib/actions/category.action";
-import { z } from "zod";
-import { toast } from "@/hooks/use-toast";
-import { useRouter } from "next/navigation";
-import ROUTES from "@/constants/routes";
+} from '../ui/form';
+import { Input } from '../ui/input';
+import { Switch } from '../ui/switch';
 
-const CategoryForm = () => {
+interface CategoryFormProps {
+  type: 'Create' | 'Edit';
+  categoryData?: {
+    _id: string;
+    name: string;
+    isSizeBased: boolean;
+    isActive: boolean;
+    slug: string;
+  };
+}
+
+const CategoryForm = ({ type, categoryData }: CategoryFormProps) => {
   const router = useRouter();
   const form = useForm({
     resolver: zodResolver(categorySchema),
@@ -33,19 +46,53 @@ const CategoryForm = () => {
     },
   });
 
+  useEffect(() => {
+    if (type === 'Edit' && categoryData) {
+      form.reset(categoryData);
+    }
+  }, [type, categoryData, form]);
+
   const handleCreateCategory = async (data: z.infer<typeof categorySchema>) => {
-    const result = await createCategory(data);
-    if (result.success) {
+    try {
+      if (type === 'Create') {
+        const result = await createCategory(data);
+        if (result.success) {
+          toast({
+            title: 'Success',
+            description: 'Category created successfully',
+          });
+          router.push(ROUTES.PRODUCT_TYPE);
+        } else {
+          throw new Error(result?.error?.message || 'Something went wrong');
+        }
+      } else {
+        if (!categoryData?._id)
+          throw new Error('Category ID is required for editing');
+
+        const result = await updateCategory({
+          id: categoryData._id,
+          category: {
+            ...data,
+            updatedAt: new Date(),
+          },
+        });
+
+        if (result.success) {
+          toast({
+            title: 'Success',
+            description: 'Category updated successfully',
+          });
+          router.push(ROUTES.PRODUCT_TYPE);
+          router.refresh();
+        } else {
+          throw new Error(result?.error?.message || 'Something went wrong');
+        }
+      }
+    } catch (error) {
       toast({
-        title: "Success",
-        description: "Category created successfully",
-      });
-      router.push(ROUTES.PRODUCT_TYPE);
-    } else {
-      toast({
-        title: `Error ${result.status}`,
-        description: result?.error?.message,
-        variant: "destructive",
+        title: 'Error',
+        description: error instanceof Error ? error.message : 'Something went wrong',
+        variant: 'destructive',
       });
     }
   };
@@ -133,7 +180,7 @@ const CategoryForm = () => {
             type="submit"
             className="primary-gradient !text-light-900 w-fit"
           >
-            Create Category
+            {type} Category
           </Button>
         </div>
       </form>
