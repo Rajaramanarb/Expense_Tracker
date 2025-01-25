@@ -1,5 +1,5 @@
-import { Model, model, models, Schema, Types } from "mongoose";
-import { IRole } from "./role.model";
+import { Model, model, models, Schema, Types } from 'mongoose';
+import { IRole } from './role.model';
 
 export interface ICategory {
   name: string;
@@ -8,6 +8,7 @@ export interface ICategory {
   isActive: boolean;
   createdBy: Types.ObjectId;
   updatedBy?: Types.ObjectId;
+  updatedAt: Date;
 }
 
 const CategorySchema = new Schema<ICategory>(
@@ -33,12 +34,12 @@ const CategorySchema = new Schema<ICategory>(
     },
     createdBy: {
       type: Schema.Types.ObjectId,
-      ref: "Admin",
+      ref: 'Admin',
       required: true,
     },
     updatedBy: {
       type: Schema.Types.ObjectId,
-      ref: "Admin",
+      ref: 'Admin',
     },
   },
   {
@@ -47,6 +48,6 @@ const CategorySchema = new Schema<ICategory>(
 );
 
 const Category =
-  models?.Category || model<ICategory>("Category", CategorySchema);
+  models?.Category || model<ICategory>('Category', CategorySchema);
 
 export default Category;

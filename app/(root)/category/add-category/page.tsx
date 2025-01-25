@@ -1,4 +1,5 @@
 import CategoryForm from '@/components/forms/CategoryForm';
+import { formTypes } from '@/constants';
 
 const Page = () => {
   return (
@@ -7,7 +8,7 @@ const Page = () => {
         <h1 className='h1-bold text-dark100_light900'>Add Product Type </h1>
       </section>
       <div className='mt-9'>
-        <CategoryForm type='Create' />
+        <CategoryForm type={formTypes.CREATE} />
       </div>
     </>
   );

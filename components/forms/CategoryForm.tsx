@@ -23,9 +23,12 @@ import {
 } from '../ui/form';
 import { Input } from '../ui/input';
 import { Switch } from '../ui/switch';
+import { formTypes } from '@/constants';
+
+export type formTypeEnum = (typeof formTypes)[keyof typeof formTypes];
 
 interface CategoryFormProps {
-  type: 'Create' | 'Edit';
+  type: formTypeEnum;
   categoryData?: {
     _id: string;
     name: string;
@@ -49,21 +52,8 @@ const CategoryForm = ({ type, categoryData }: CategoryFormProps) => {
     },
   });
 
-  const name = form.watch('name');
-
   useEffect(() => {
-    if (name) {
-      const generatedSlug = slugify(name, {
-        lower: true,
-        strict: true,
-        trim: true,
-      });
-      form.setValue('slug', generatedSlug);
-    }
-  }, [name, form]);
-
-  useEffect(() => {
-    if (type === 'Edit' && categoryData) {
+    if (type === formTypes.UPDATE && categoryData) {
       form.reset({
         name: categoryData.name,
         isSizeBased: categoryData.isSizeBased,
@@ -76,8 +66,8 @@ const CategoryForm = ({ type, categoryData }: CategoryFormProps) => {
   const onSubmit = async (values: z.infer<typeof categorySchema>) => {
     try {
       setIsSubmitting(true);
-
-      if (type === 'Create') {
+      // Create Category
+      if (type === formTypes.CREATE) {
         const result = await createCategory({
           name: values.name,
           isSizeBased: values.isSizeBased,
@@ -95,30 +85,30 @@ const CategoryForm = ({ type, categoryData }: CategoryFormProps) => {
         });
 
         router.push(ROUTES.PRODUCT_TYPE);
-        router.refresh();
-      } else {
-        if (!categoryData?._id)
-          throw new Error('Category ID is required for editing');
-
-        const result = await updateCategory({
-          id: categoryData._id,
-          category: {
-            ...values,
-            updatedAt: new Date(),
-          },
-        });
-
-        if (result.success) {
-          toast({
-            title: 'Success',
-            description: 'Category updated successfully',
-          });
-          router.push(ROUTES.PRODUCT_TYPE);
-          router.refresh();
-        } else {
-          throw new Error(result?.error?.message || 'Something went wrong');
-        }
+        return router.refresh();
       }
+      // Update Category
+      if (!categoryData?._id) {
+        throw new Error('Category ID is required for editing');
+      }
+
+      const result = await updateCategory({
+        id: categoryData._id,
+        category: {
+          ...values,
+          updatedAt: new Date(),
+        },
+      });
+
+      if (result.success) {
+        toast({
+          title: 'Success',
+          description: 'Category updated successfully',
+        });
+        router.push(ROUTES.PRODUCT_TYPE);
+        return router.refresh();
+      }
+      throw new Error(result?.error?.message || 'Something went wrong');
     } catch (error) {
       toast({
         title: 'Error',
@@ -226,7 +216,7 @@ const CategoryForm = ({ type, categoryData }: CategoryFormProps) => {
             disabled={isSubmitting}
           >
             {isSubmitting ? (
-              <>{type === 'Create' ? 'Creating...' : 'Updating...'}</>
+              <>{type === formTypes.CREATE ? 'Creating...' : 'Updating...'}</>
             ) : (
               `${type} Category`
             )}

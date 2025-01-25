@@ -45,7 +45,6 @@ export async function createCategory(
     const { name, isSizeBased, isActive } = validationResult.params;
     const userId = validationResult.session?.user?.id;
 
-    await dbConnect();
     const session = await mongoose.startSession();
     session.startTransaction();
 
@@ -178,8 +177,6 @@ export async function updateCategory({
   category: Partial<ICategory>;
 }): Promise<ActionResponse> {
   try {
-    await dbConnect();
-
     const validatedData = categorySchema.partial().safeParse(category);
 
     if (!validatedData.success) {
@@ -214,8 +211,6 @@ export async function updateCategory({
 
 export async function getCategory(id: string): Promise<ActionResponse> {
   try {
-    await dbConnect();
-
     const category = await Category.findById(id);
 
     if (!category) {
