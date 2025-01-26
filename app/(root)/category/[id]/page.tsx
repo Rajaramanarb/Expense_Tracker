@@ -3,8 +3,13 @@ import CategoryForm from '@/components/forms/CategoryForm';
 import { getCategory } from '@/lib/actions/category.action';
 import { formTypes } from '@/constants';
 
-const Page = async ({ params }: { params: { id: string } }) => {
-  const { data: category, success } = await getCategory(params.id);
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const { data: category, success } = await getCategory(id);
 
   if (!success || !category) {
     redirect('/category');
@@ -18,6 +23,4 @@ const Page = async ({ params }: { params: { id: string } }) => {
       </div>
     </>
   );
-};
-
-export default Page;
+}
