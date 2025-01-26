@@ -1,10 +1,9 @@
-import { NextResponse } from "next/server";
-import { RequestError, ValidationError } from "../http-errors";
-import { ZodError } from "zod";
-import { format } from "path";
-import logger from "../logger";
+import { NextResponse } from 'next/server';
+import { ZodError } from 'zod';
+import { RequestError, ValidationError } from '../http-errors';
+import logger from '../logger';
 
-export type ResponseType = "api" | "server";
+export type ResponseType = 'api' | 'server';
 
 const formatResponse = (
   responseType: ResponseType,
@@ -20,12 +19,12 @@ const formatResponse = (
     },
   };
 
-  return responseType === "api"
+  return responseType === 'api'
     ? NextResponse.json(responseContent, { status })
     : { status, ...responseContent };
 };
 
-const handleError = (error: unknown, responseType: ResponseType = "server") => {
+const handleError = (error: unknown, responseType: ResponseType = 'server') => {
   if (error instanceof RequestError) {
     logger.error(
       { err: error },
@@ -61,8 +60,8 @@ const handleError = (error: unknown, responseType: ResponseType = "server") => {
     logger.error(error.message);
     return formatResponse(responseType, 500, error.message, undefined);
   }
-  logger.error({ err: error }, "An Unexpected error has occured");
-  return formatResponse(responseType, 500, "An Unexpected error has occured");
+  logger.error({ err: error }, 'An Unexpected error has occured');
+  return formatResponse(responseType, 500, 'An Unexpected error has occured');
 };
 
 export default handleError;
