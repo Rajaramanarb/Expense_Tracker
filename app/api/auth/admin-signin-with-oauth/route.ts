@@ -1,13 +1,15 @@
-import Admin from "@/database/admin.model";
-import AdminAccount from "@/database/adminaccount.model";
-import handleError from "@/lib/handlers/error";
-import { ValidationError } from "@/lib/http-errors";
-import dbConnect from "@/lib/mongoose";
-import { AdminSignInWithOAuthSchema } from "@/lib/validations";
-import { APIErrorResponse } from "@/types/global";
-import mongoose from "mongoose";
-import { NextResponse } from "next/server";
-import slugify from "slugify";
+import Admin from '@/database/admin.model';
+import AdminAccount from '@/database/adminaccount.model';
+import handleError from '@/lib/handlers/error';
+import { ValidationError } from '@/lib/http-errors';
+import dbConnect from '@/lib/mongoose';
+import { AdminSignInWithOAuthSchema } from '@/lib/validations';
+import { APIErrorResponse } from '@/types/global';
+import mongoose from 'mongoose';
+import { NextResponse } from 'next/server';
+import slugify from 'slugify';
+
+export const maxDuration = 20; // This function can run for a maximum of 5 seconds
 
 export async function POST(request: Request) {
   const { provider, providerAccountId, user } = await request.json();
@@ -37,7 +39,7 @@ export async function POST(request: Request) {
         [
           {
             name,
-            username: slugifiedUserName.replace(" ", "").toLowerCase(),
+            username: slugifiedUserName.replace(' ', '').toLowerCase(),
             email,
             image,
           },
@@ -82,7 +84,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true });
   } catch (error: unknown) {
     await session.abortTransaction();
-    return handleError(error, "api") as APIErrorResponse;
+    return handleError(error, 'api') as APIErrorResponse;
   } finally {
     session.endSession();
   }
