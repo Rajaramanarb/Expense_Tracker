@@ -52,6 +52,19 @@ const CategoryForm = ({ type, categoryData }: CategoryFormProps) => {
     },
   });
 
+  const name = form.watch('name');
+
+  useEffect(() => {
+    if (name) {
+      const generatedSlug = slugify(name, {
+        lower: true,
+        strict: true,
+        trim: true,
+      });
+      form.setValue('slug', generatedSlug);
+    }
+  }, [name, form]);
+
   useEffect(() => {
     if (type === formTypes.UPDATE && categoryData) {
       form.reset({
