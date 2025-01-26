@@ -27,15 +27,7 @@ import {
 } from '@/components/ui/table';
 import { toast } from '@/hooks/use-toast';
 import { updateCategory } from '@/lib/actions/category.action';
-
-interface Category {
-  _id: string;
-  name: string;
-  slug: string;
-  createdAt: string;
-  updatedAt: string;
-  isActive: boolean;
-}
+import { Category } from '@/types/global';
 
 interface CategoryTableProps {
   categories: Category[];
@@ -92,10 +84,12 @@ const CategoryTable = ({ categories }: CategoryTableProps) => {
               <TableCell className='font-medium'>{category.name}</TableCell>
               <TableCell>{category.slug}</TableCell>
               <TableCell>
-                {new Date(category.createdAt).toLocaleDateString()}
+                {category?.createdAt &&
+                  new Date(category?.createdAt).toLocaleDateString()}
               </TableCell>
               <TableCell>
-                {new Date(category.updatedAt).toLocaleDateString()}
+                {category?.updatedAt &&
+                  new Date(category?.updatedAt).toLocaleDateString()}
               </TableCell>
               <TableCell>
                 <Badge
@@ -137,7 +131,7 @@ const CategoryTable = ({ categories }: CategoryTableProps) => {
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
                         <AlertDialogAction
-                          onClick={() => handleDelete(category._id)}
+                          onClick={() => handleDelete(category?._id || '')}
                         >
                           Continue
                         </AlertDialogAction>

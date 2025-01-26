@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse } from 'next/server';
 
 type ActionResponse<T = null> = {
   success: boolean;
@@ -29,4 +29,13 @@ interface PaginatedSearchParams {
   query?: string;
   filter?: string;
   sort?: string;
+}
+
+interface Category {
+  _id?: string;
+  name: string;
+  slug: string;
+  createdAt?: string;
+  updatedAt?: Date;
+  isActive: boolean;
 }
