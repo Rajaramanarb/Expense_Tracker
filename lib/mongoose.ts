@@ -1,10 +1,10 @@
-import mongoose, { Mongoose, MongooseBulkSaveOptions } from "mongoose";
-import logger from "./logger";
+import mongoose, { Mongoose } from 'mongoose';
+import logger from './logger';
 
-const MongoDBURI = process.env.MONGODB_URI || "";
+const MongoDBURI = process.env.MONGODB_URI || '';
 
 if (!MongoDBURI) {
-  throw new Error("MongoDB URI not provided.");
+  throw new Error('MongoDB URI not provided.');
 }
 
 interface MongooseCache {
@@ -24,20 +24,20 @@ if (!cached) {
 
 const dbConnect = async (): Promise<Mongoose> => {
   if (cached.conn) {
-    logger.info("using existing mongo Connection");
+    logger.info('using existing mongo Connection');
     return cached.conn;
   }
   if (!cached.promise) {
     cached.promise = mongoose
       .connect(MongoDBURI, {
-        dbName: "closetnotion",
+        dbName: 'expensetracker',
       })
       .then((result) => {
-        logger.info("Connected to MongoDB");
+        logger.info('Connected to MongoDB');
         return result;
       })
       .catch((error) => {
-        logger.info("Failed to connect to MongoDB", error);
+        logger.info('Failed to connect to MongoDB', error);
         throw error;
       });
   }

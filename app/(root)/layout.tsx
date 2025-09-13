@@ -4,6 +4,7 @@ import Navbar from "@/components/navigation/navbar";
 import RightSidebar from "@/components/navigation/RightSidebar";
 import { redirect } from "next/navigation";
 import React, { ReactNode } from "react";
+import { ChatButton } from "@/components/ChatButton";
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {
   const session = await auth();
@@ -20,6 +21,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
         </section>
         <RightSidebar />
       </div>
+      <ChatButton />
     </main>
   );
 };

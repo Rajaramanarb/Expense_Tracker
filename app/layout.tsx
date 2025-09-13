@@ -19,8 +19,9 @@ const spaceGrotesk = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Closet Notion Admin",
-  description: "Admin section of Closet Notion Site",
+  title: "Expense Tracker",
+  description:
+    "A comprehensive expense tracking application that helps you manage your finances. Track your income and expenses, analyze spending patterns, and get insights with AI-powered assistance to make better financial decisions.",
 };
 
 export default async function RootLayout({

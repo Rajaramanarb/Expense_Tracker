@@ -5,6 +5,7 @@ import Theme from "./Theme";
 import MobileNavigation from "./MobileNavigation";
 import { auth } from "@/auth";
 import UserAvatar from "@/components/ui/UserAvatar";
+import LocalSearch from "@/components/LocalSearch";
 
 const Navbar = async () => {
   const session = await auth();
@@ -19,10 +20,15 @@ const Navbar = async () => {
           alt="CN Admin"
         />
         <p className="h2-bold font-space-grotesk text-dark-100 dark:text-light-900 max-sm:hidden">
-          CN <span className="text-primary-500">Admin</span>
+          Expense<span className="text-primary-500">Tracker</span>
         </p>
       </Link>
-      <p>Global Search</p>
+      <LocalSearch
+        route="/"
+        imgSrc="/icons/search.svg"
+        placeholder="Search transactions..."
+        otherClasses="flex-1 max-w-[600px]"
+      />
       <div className="flex-between gap-5">
         <Theme />
         {session?.user?.id && (
